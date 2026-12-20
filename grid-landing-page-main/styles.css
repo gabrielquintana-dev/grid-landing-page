@@ -1,0 +1,255 @@
+:root {
+  --bg-primary: #1d4ed8;
+  --bg-drawer: #2563eb;
+  --text-main: #fefeff;
+  --line-subtle: rgb(255 255 255 / 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+.page-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100dvh;
+}
+
+@media (min-width: 900px) {
+  body.menu-open .page-shell {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.menu-toggle,
+.drawer-close {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line-subtle);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.drawer-close {
+  border: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Split layout */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .split-layout {
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    border-bottom: 0;
+    border-right: 1px solid var(--line-subtle);
+  }
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  max-width: 14ch;
+}
+
+.hero-lead {
+  max-width: 42ch;
+  opacity: 0.88;
+}
+
+/* Metrics with hairline dividers */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+@media (min-width: 640px) {
+  .metric-card:nth-child(odd) {
+    border-right: 1px solid var(--line-subtle);
+  }
+}
+
+.metric-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.metric-icon {
+  font-size: 1.25rem;
+  opacity: 0.85;
+}
+
+.metric-value {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.metric-card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.metric-card p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Side drawer column */
+.side-drawer {
+  background-color: var(--bg-drawer);
+  border-left: 1px solid var(--line-subtle);
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.side-drawer[hidden] {
+  display: none;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.side-drawer ul {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  text-align: right;
+}
+
+.side-drawer a,
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.side-drawer a {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.side-drawer a:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.15rem clamp(1.25rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-subtle);
+  font-size: 0.875rem;
+  opacity: 0.88;
+}
+
+/* En móvil, el drawer ocupa pantalla completa al abrirse */
+@media (max-width: 899px) {
+  body.menu-open .workspace {
+    display: none;
+  }
+
+  .side-drawer {
+    border-left: 0;
+    min-height: 100dvh;
+  }
+
+  .side-drawer ul {
+    text-align: center;
+    margin-top: 2rem;
+  }
+}
