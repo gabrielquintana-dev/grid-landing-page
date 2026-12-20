@@ -10,8 +10,6 @@
   --backdrop: rgba(7, 18, 49, 0.58);
   --focus-ring: #ffd166;
   --shadow: 0 24px 60px rgba(8, 22, 58, 0.42);
-  --motion-duration: 0.2s;
-  --drawer-duration: 0.25s;
 }
 
 *,
@@ -22,17 +20,6 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  :root {
-    --motion-duration: 0s;
-    --drawer-duration: 0s;
-  }
 }
 
 body {
@@ -71,7 +58,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 2.5vw, 1.15rem) clamp(1.25rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--grid-line);
 }
 
@@ -88,8 +75,8 @@ a {
 }
 
 .brand-dot {
-  width: 0.65rem;
-  height: 0.65rem;
+  width: clamp(0.55rem, 1vw, 0.65rem);
+  height: clamp(0.55rem, 1vw, 0.65rem);
   border-radius: 50%;
   background-color: var(--ink);
 }
@@ -102,7 +89,7 @@ a {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .menu-toggle {
@@ -174,7 +161,7 @@ a {
   justify-content: space-between;
   gap: clamp(1rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--grid-line);
-  transition: background-color var(--motion-duration) ease;
+  transition: background-color 0.2s ease;
 }
 
 .metric-card:hover {
@@ -195,7 +182,7 @@ a {
 }
 
 .metric-icon {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   opacity: 0.9;
 }
 
@@ -208,12 +195,12 @@ a {
 
 .metric-card h2 {
   margin: 0 0 min(0.5rem, 0.35rem);
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
 }
 
 .metric-card p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: clamp(0.9rem, 1.1vw, 0.95rem);
   color: var(--ink-muted);
 }
 
@@ -222,9 +209,9 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(0.9rem, 1.8vw, 1rem) clamp(1.25rem, 3vw, 2.5rem);
   border-top: 1px solid var(--grid-line);
-  font-size: 0.88rem;
+  font-size: clamp(0.85rem, 1vw, 0.88rem);
   color: var(--ink-muted);
 }
 
@@ -241,7 +228,7 @@ a {
   inset: 0;
   background-color: var(--backdrop);
   opacity: 0;
-  transition: opacity var(--motion-duration) ease;
+  transition: opacity 0.2s ease;
   z-index: 30;
 }
 
@@ -265,7 +252,7 @@ a {
   align-content: start;
   gap: clamp(1rem, 2vw, 1.5rem);
   transform: translateX(100%);
-  transition: transform var(--drawer-duration) ease;
+  transition: transform 0.25s ease;
   z-index: 40;
 }
 
@@ -279,10 +266,10 @@ a {
 }
 
 .drawer-close {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: clamp(2.25rem, 4vw, 2.5rem);
+  height: clamp(2.25rem, 4vw, 2.5rem);
   border-radius: 999px;
-  font-size: 1.4rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
   line-height: 1;
 }
 
@@ -304,11 +291,27 @@ a {
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--motion-duration) ease, color var(--motion-duration) ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .side-drawer .drawer-link:hover,
 .side-drawer .drawer-link:focus-visible {
   background-color: var(--surface-hover);
   color: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .menu-toggle,
+  .drawer-close,
+  .metric-card,
+  .drawer-backdrop,
+  .side-drawer,
+  .side-drawer .drawer-link {
+    transition: none;
+    animation: none;
+  }
 }
